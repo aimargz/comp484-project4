@@ -161,8 +161,11 @@ export function loadMap(handleGuess, ready) {
       projection.onAdd = projection.draw = projection.onRemove = () => {};
       projection.setMap(map);
       const area = new google.maps.LatLngBounds();
-      for (const { bounds } of landmarks) area.union(new google.maps.LatLngBounds(bounds));
-      const fit = () => map.fitBounds(area, Math.min(34, Math.round(canvas.clientWidth * .045)));
+      for (const { bounds } of landmarks) {
+        area.extend(new google.maps.LatLng(bounds.north, bounds.west));
+        area.extend(new google.maps.LatLng(bounds.south, bounds.east));
+      }
+      const fit = () => map.fitBounds(area, Math.min(24, Math.round(canvas.clientWidth * .02)));
       fit();
       resizer = new ResizeObserver(fit);
       resizer.observe(canvas);
