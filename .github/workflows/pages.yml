@@ -10,7 +10,7 @@ permissions:
   id-token: write
 
 concurrency:
-  group: campus-quiz-pages
+  group: pages
   cancel-in-progress: false
 
 jobs:
