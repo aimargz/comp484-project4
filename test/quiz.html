@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Quiz browser checks</title>
+<iframe id="site" title="Quiz under test" width="1120" height="820"></iframe>
+<output id="result">Running</output>
+<script type="module">
+  import { landmarks } from "../locations.js";
+
+  const frame = document.querySelector("#site");
+  const result = document.querySelector("#result");
+  function assert(value, message) {
+    if (!value) throw new Error(message);
+  }
+
+  async function check(width) {
+    frame.width = width;
+    const loaded = new Promise(resolve => frame.addEventListener("load", resolve, { once: true }));
+    frame.src = "../index.html?test=" + width;
+    await loaded;
+    const doc = frame.contentDocument;
+    const get = id => doc.getElementById(id);
+    assert(doc.documentElement.scrollWidth <= frame.clientWidth, "Horizontal overflow");
+    get("help").click();
+    assert(get("rules").open, "Help did not open");
+    get("rules").close();
+    if (width === 390) assert(get("best").textContent.startsWith("3/5"), "Best score lost on reload");
+    get("action").click();
+    const map = get("sketch").getBoundingClientRect();
+    function click(type, x, y) {
+      get("sketch").dispatchEvent(new MouseEvent(type, {
+        bubbles: true, clientX: map.left + map.width * x / 800,
+        clientY: map.top + map.height * y / 560
+      }));
+    }
+    for (const [i, location] of landmarks.entries()) {
+      assert(get("target").textContent === location.name, "Wrong prompt");
+      const [left, top, right, bottom] = location.sketch;
+      const hit = i % 2 === 0;
+      const x = hit ? (left + right) / 2 : 10;
+      const y = hit ? (top + bottom) / 2 : 10;
+      click("click", x, y);
+      assert(get("ink").childElementCount === i, "Single click scored");
+      click("dblclick", x, y);
+      click("dblclick", x, y);
+      assert(get("ink").childElementCount === i + 1, "Duplicate or missing answer");
+      assert(get("ink").lastChild.getAttribute("stroke") === (hit ? "#18714f" : "#ab354c"), "Wrong reveal color");
+      if (i < landmarks.length - 1) get("action").click();
+    }
+    assert(get("target").textContent === "3 of 5 correct", "Wrong final score");
+    assert(doc.querySelectorAll(".route .hit").length === 3, "Wrong result history");
+    assert(get("best").textContent.startsWith("3/5"), "Best score missing");
+    get("action").click();
+    assert(get("ink").childElementCount === 0 && get("time").textContent === "0:00", "Replay did not reset");
+    get("map-frame").dispatchEvent(new KeyboardEvent("keydown", {key: "ArrowRight", bubbles: true}));
+    get("map-frame").dispatchEvent(new KeyboardEvent("keydown", {key: "Enter", bubbles: true}));
+    assert(get("ink").childElementCount === 1, "Keyboard guess failed");
+  }
+  try {
+    localStorage.removeItem("matador-quiz-v1-sketch");
+    await check(1120);
+    await check(390);
+    result.textContent = "PASS";
+  } catch (error) {
+    result.textContent = error.message;
+  }
+</script>
+</html>

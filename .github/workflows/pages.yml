@@ -1,0 +1,47 @@
+name: Publish campus quiz
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: campus-quiz-pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+      - name: Check five-round gameplay in Chrome
+        run: |
+          python3 -m http.server 8000 --bind 127.0.0.1 > "$RUNNER_TEMP/quiz-http.log" 2>&1 &
+          for attempt in {1..15}; do
+            if curl --fail --silent http://127.0.0.1:8000/index.html -o /dev/null; then break; fi
+            sleep 1
+          done
+          google-chrome --headless --no-sandbox --disable-gpu --disable-dev-shm-usage \
+            --user-data-dir="$RUNNER_TEMP/quiz-chrome" --virtual-time-budget=10000 \
+            --dump-dom http://127.0.0.1:8000/test/quiz.html > "$RUNNER_TEMP/quiz-result.html"
+          grep -F '<output id="result">PASS</output>' "$RUNNER_TEMP/quiz-result.html"
+      - uses: actions/configure-pages@v5
+      - name: Prepare site
+        env:
+          GOOGLE_MAPS_API_KEY: ${{ secrets.GOOGLE_MAPS_API_KEY }}
+        run: |
+          mkdir public
+          cp -R assets index.html styles.css game.js map.js locations.js public/
+          node -e 'const fs = require("node:fs"); fs.writeFileSync("public/maps-config.js", "window.CSUN_MAPS_KEY = " + JSON.stringify(process.env.GOOGLE_MAPS_API_KEY || "") + ";\n");'
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: public
+      - id: deployment
+        uses: actions/deploy-pages@v4

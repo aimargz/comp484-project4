@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#862239">
+  <title>Matador Map Quiz · CSUN</title>
+  <link rel="icon" href="assets/compass.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="maps-config.js"></script>
+  <script type="module" src="game.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap masthead-row">
+      <div class="brand"><img src="assets/compass.svg" alt="" width="34" height="34"><strong>CSUN</strong><span>Campus Atlas</span></div>
+      <button id="help" class="help" type="button">How to play <span aria-hidden="true">?</span></button>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="intro" aria-labelledby="page-title">
+      <div><h1 id="page-title">Matador Map Quiz<span>.</span></h1><p>How well do you know CSUN? Find five landmarks on a fixed campus map.</p></div>
+      <div class="best"><span class="eyebrow">Personal best</span><strong id="best">No runs yet</strong></div>
+    </section>
+    <div class="layout">
+      <section class="map-card" aria-labelledby="map-heading">
+        <div class="map-heading"><h2 id="map-heading">Campus map</h2><span id="map-mode">Campus sketch · practice</span></div>
+        <div id="map-frame">
+          <div id="sketch"><img src="assets/campus.svg" alt="North-up diagram of central CSUN, with Etiwanda Avenue to the west and Lindley Avenue to the east." draggable="false"><svg id="ink" viewBox="0 0 800 560" preserveAspectRatio="none" aria-hidden="true"></svg></div>
+          <div id="google-map" aria-label="Google map of CSUN" hidden></div>
+          <div class="north" aria-hidden="true">N<i></i></div>
+        </div>
+        <div class="legend"><span><i class="correct"></i>Correct area</span><span><i class="missed"></i>Missed area</span></div>
+      </section>
+      <aside class="panel" aria-label="Quiz controls">
+        <section class="prompt" aria-live="polite" aria-atomic="true">
+          <p id="round" class="eyebrow">Before you begin</p>
+          <h2 id="target">Ready to explore?</h2>
+          <p id="instruction">You get one guess per landmark. Start when you’re ready for the clock.</p>
+          <button id="action" class="action" type="button" disabled>Start quiz <span aria-hidden="true">→</span></button>
+        </section>
+        <div class="stats">
+          <div><span class="eyebrow">Correct</span><strong id="score">0 <small>/ 5</small></strong></div>
+          <div><span class="eyebrow">Time</span><strong id="time">0:00</strong></div>
+        </div>
+        <section class="route"><h2>Your landmarks</h2><ol id="log"></ol></section>
+      </aside>
+    </div>
+    <footer><span>California State University, Northridge</span><span>COMP 484 · Project 4</span></footer>
+  </main>
+  <dialog id="rules" aria-labelledby="rules-title">
+    <form method="dialog"><h2 id="rules-title">How to play</h2>
+      <p>Start the quiz, then double-click a building to place your guess. On a touch screen, tap the same spot twice. With a keyboard, focus the map, use the arrow keys to aim, and press Enter. Hold Shift for smaller steps.</p>
+      <p>A green outline marks a correct answer. A red outline shows the landmark you missed. Select <strong>Next landmark</strong> to continue.</p>
+      <p>After five guesses, your score and time appear. Your highest score is saved on this device. A faster time breaks a tie.</p>
+      <button class="action">Got it</button>
+    </form>
+  </dialog>
+  <noscript>This map quiz needs JavaScript. Enable it in your browser to play.</noscript>
+</body>
+</html>

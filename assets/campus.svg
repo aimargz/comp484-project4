@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" preserveAspectRatio="none">
+  <title>Central CSUN campus sketch</title>
+  <desc>A simplified north-up plan of the library lawn, Sierra Quad, nearby buildings, and campus walks.</desc>
+  <defs>
+    <pattern id="grass" width="7" height="7" patternUnits="userSpaceOnUse"><rect width="7" height="7" fill="#dbe6cd"/><path d="m1 6 1-2" stroke="#c5d5b8" stroke-width=".9"/></pattern>
+    <pattern id="lot" width="14" height="28" patternUnits="userSpaceOnUse"><rect width="14" height="28" fill="#dfe1d9"/><path d="M1 2v10h12V2M1 26V16h12v10" stroke="#bec3b9" fill="none" stroke-width="1"/></pattern>
+    <pattern id="paving" width="9" height="9" patternUnits="userSpaceOnUse"><path d="M0 0h9M0 0v9" stroke="#d5d6c9" stroke-width=".8"/></pattern>
+    <g id="tree"><ellipse cx="1" cy="3" rx="6.4" ry="6" fill="#64755f" opacity=".22"/><circle r="6" fill="#b2c5a6" stroke="#859b7d" stroke-width=".8"/><path d="M-3-2q1-2 4-2" fill="none" stroke="#d9e4cd"/></g>
+    <g id="row"><use href="#tree"/><use href="#tree" x="18"/><use href="#tree" x="36"/><use href="#tree" x="54"/><use href="#tree" x="72"/></g>
+    <g id="tall-row"><use href="#row" transform="rotate(90)"/></g>
+  </defs>
+  <rect width="800" height="560" fill="#eeede2"/>
+  <g fill="url(#grass)" stroke="#bdcbb1" stroke-linejoin="round">
+    <path d="M0 0h145v90H0zM171 14h214v52H270v48H171zM403 12h162v48H403zM597 6h67v119h-67z"/>
+    <path d="M174 192h169v97H174zM353 182h183v100H353zM177 301h138v62H177z"/>
+    <path d="M359 289h123v69H359zM356 373h130v64H356zM179 461h81v91h-81zM377 471h73v89h-73z"/>
+    <path d="M513 299h115v59H513zM506 377h126v57H506zM708 125h92v94h-92zM711 285h89v76h-89zM696 455h104v88H696z"/>
+  </g>
+  <g fill="url(#lot)" stroke="#c8ccc3">
+    <rect x="2" y="120" width="111" height="112" rx="3"/><rect x="0" y="286" width="107" height="133" rx="3"/>
+    <rect x="14" y="453" width="95" height="94" rx="3"/><rect x="588" y="58" width="59" height="112" rx="2"/>
+    <rect x="708" y="7" width="87" height="80" rx="4"/>
+  </g>
+  <g fill="none" stroke-linejoin="round">
+    <path d="M-5 100h151m0-110v580M-5 259h148l31 26M-5 437h150M679-10v585M680 255h126" stroke="#c0c4b8" stroke-width="20"/>
+    <path d="M-5 100h151m0-110v580M-5 259h148l31 26M-5 437h150M679-10v585M680 255h126" stroke="#faf9f1" stroke-width="16"/>
+    <g stroke="#fffdf3" stroke-width="8">
+      <path d="M161 174h499M168 290h492M158 365h508M155 446h510M340 0v560M489 279v160M500 445v118M184 275v173M578 0v290"/>
+      <path d="m355 291 63 58 61-57m-120 79 61 45 62-44m-123 62 60-49 63 48M171 285l104 76m-102-3 98-68M352 553l28-83 68 77"/>
+    </g>
+  </g>
+  <g fill="url(#paving)"><path d="M351 168h214v16H351zM338 270h159v16H338zM164 437h493v21H164z"/></g>
+  <!-- The five quiz footprints and neighboring buildings are deliberately unlabeled. -->
+  <g fill="#d2c1a8" stroke="#958875" stroke-linejoin="round" stroke-width="1.6">
+    <path d="M194 29h130v37h-28v45h-42V76h-60z"/><path d="M173 122h45v29h-45zM238 125h69v29h-69z"/>
+    <path d="M365 28h26v39h-26zM371 84h28v50h-28z"/>
+    <path d="M420 79h134v82h-35v-11h-66v11h-33z"/>
+    <path d="M435 92h33v14h-33zM485 93h48v17h-48z" fill="#eeede2"/>
+    <path d="M220 215h97v44h-11v9h-75v-9h-11z"/>
+    <path d="M363 217h130v42h-30v12h-70v-12h-30z"/>
+    <path d="M38 26h59v50H38zM15 173h59v41H15z"/>
+    <path d="M173 307h38v39h-38zM222 312h83v23h-83z"/>
+    <path d="M207 387h109v24H207zM216 349h97v12h-97zM318 360h12v30h-12z"/>
+    <path d="M188 471h53v40h-53zM252 473h14v58h-14z"/>
+    <path d="M278 476h80v23l-11 18-16 10h-53z"/>
+    <path d="M519 202h57v18h-57zM531 233h70v18h-70zM560 265h72v13h-72z"/>
+    <path d="M524 305h93v17h-93zM526 339h100v16h-100zM524 386h107v19H524zM525 417h109v13H525z"/>
+    <path d="M514 474h74v45h-32v18h-42zM599 471h50v60h-50zM460 484h20v48h-20z"/>
+    <path d="M709 113h70v51h-21v22h-49zM731 198h59v32h-59zM709 310h45v34h-45zM717 384h83v45h-83zM723 480h60v48h-60z"/>
+  </g>
+  <g stroke="#a7957a" fill="none" opacity=".8">
+    <path d="M227 223h82m-80 26h79M374 225h108m-84 34h61M214 396h94M285 485h64M434 142h101M196 37h117"/>
+  </g>
+  <g>
+    <use href="#row" x="231" y="199"/><use href="#row" x="219" y="277"/><use href="#row" x="374" y="306"/>
+    <use href="#tall-row" x="349" y="297"/><use href="#tall-row" x="495" y="306"/><use href="#row" x="362" y="429"/>
+    <use href="#row" x="209" y="428"/><use href="#row" x="370" y="187"/><use href="#row" x="452" y="187"/>
+    <use href="#tall-row" x="170" y="37"/><use href="#tall-row" x="166" y="194"/><use href="#tall-row" x="167" y="477"/>
+    <use href="#row" x="429" y="61"/><use href="#row" x="532" y="459"/><use href="#tall-row" x="654" y="293"/>
+    <use href="#row" x="12" y="83"/><use href="#row" x="711" y="276"/><use href="#row" x="376" y="543"/>
+    <use href="#tree" x="398" y="322"/><use href="#tree" x="444" y="337"/><use href="#tree" x="400" y="401"/>
+  </g>
+  <g font-family="Arial, sans-serif" font-size="11" fill="#59665a" text-anchor="middle" letter-spacing="1" style="paint-order:stroke;stroke:#f3f2e9;stroke-width:3;stroke-linejoin:round">
+    <text x="460" y="177">JACARANDA WALK</text><text x="426" y="368">MATADOR WALK</text>
+    <text x="272" y="449">SIERRA WALK</text><text x="75" y="104">PLUMMER ST</text>
+    <text transform="translate(149 347) rotate(-90)">ETIWANDA AVE</text><text transform="translate(683 341) rotate(-90)">LINDLEY AVE</text>
+  </g>
+  <g fill="#647a5e" font-family="Georgia, serif" font-style="italic" font-size="13" text-anchor="middle">
+    <text x="422" y="332">University Lawn</text><text x="420" y="405">Sierra Quad</text>
+  </g>
+</svg>
